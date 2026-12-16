@@ -11,23 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runFusion {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bandLower: {
-      displayName: 'BandLower';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    bandUpper: {
-      displayName: 'BandUpper';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    computedAt: {
-      displayName: 'ComputedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,10 +41,34 @@ export namespace runFusion {
       nullable: false;
       type: 'string';
     };
+    fusedAt: {
+      displayName: 'FusedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isPublished: {
+      displayName: 'IsPublished';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    lowerBound: {
+      displayName: 'LowerBound';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     pointEstimate: {
@@ -71,11 +83,23 @@ export namespace runFusion {
       nullable: true;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    upperBound: {
+      displayName: 'UpperBound';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -86,14 +110,10 @@ export namespace runFusion {
   };
 
   /**
-   * Trigger the multi-source fusion pipeline to produce a valuation for a parcel.
+   * Executes the multi-source fusion pipeline for a parcel, producing an uncertainty-quantified valuation or a refusal.
    */
   export interface Params {
-    readonly bandLower: ActionParam.PrimitiveType<'double'>;
-
-    readonly bandUpper: ActionParam.PrimitiveType<'double'>;
-
-    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,13 +123,25 @@ export namespace runFusion {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fusedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly lowerBound: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly pointEstimate: ActionParam.PrimitiveType<'double'>;
 
     readonly refusalReason?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly upperBound: ActionParam.PrimitiveType<'double'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -117,7 +149,7 @@ export namespace runFusion {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger the multi-source fusion pipeline to produce a valuation for a parcel.
+     * Executes the multi-source fusion pipeline for a parcel, producing an uncertainty-quantified valuation or a refusal.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runFusion.Params,
@@ -132,29 +164,33 @@ export namespace runFusion {
 }
 
 /**
- * Trigger the multi-source fusion pipeline to produce a valuation for a parcel.
+ * Executes the multi-source fusion pipeline for a parcel, producing an uncertainty-quantified valuation or a refusal.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} bandLower
- * @param {ActionParam.PrimitiveType<"double">} bandUpper
- * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [fusedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"double">} lowerBound
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} pointEstimate
  * @param {ActionParam.PrimitiveType<"string">} [refusalReason]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"double">} upperBound
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runFusion extends ActionDefinition<runFusion.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runFusion';
-    description: 'Trigger the multi-source fusion pipeline to produce a valuation for a parcel.';
+    description: 'Executes the multi-source fusion pipeline for a parcel, producing an uncertainty-quantified valuation or a refusal.';
     displayName: 'Run Fusion';
     modifiedEntities: {
       ValuationResult: {

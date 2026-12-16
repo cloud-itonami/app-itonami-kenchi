@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Observation } from './Observation.js';
 import type { ValuationResult } from './ValuationResult.js';
-import type { RegionReport } from './RegionReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +18,23 @@ import type {
 
 export namespace Parcel {
   export type PropertyKeys =
-    | 'buildingAreaSquareMeters'
+    | 'buildingAreaM2'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'landAreaSquareMeters'
-    | 'lastSurveyTimestamp'
+    | 'landAreaTsubo'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
     | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly parcel: Observation.ObjectSet;
-    readonly parcels: $SingleLinkAccessor<RegionReport>;
     readonly parcelViaParcelValuations: ValuationResult.ObjectSet;
   }
 
@@ -41,9 +42,15 @@ export namespace Parcel {
     /**
      *   property status: active
      *
-     *   display name: 'BuildingAreaSquareMeters'
+     *   display name: 'BuildingAreaM2'
      */
-    readonly buildingAreaSquareMeters: $PropType['double'] | undefined;
+    readonly buildingAreaM2: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +84,33 @@ export namespace Parcel {
     /**
      *   property status: active
      *
-     *   display name: 'LandAreaSquareMeters'
+     *   display name: 'LandAreaTsubo'
      */
-    readonly landAreaSquareMeters: $PropType['double'] | undefined;
+    readonly landAreaTsubo: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSurveyTimestamp'
+     *   display name: 'LastUpdated'
      */
-    readonly lastSurveyTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +153,7 @@ export interface Parcel extends $ObjectTypeDefinition {
     strictProps: Parcel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Parcel';
-    description: 'A real-estate parcel under valuation, identified by canonical registry ID.';
+    description: 'A real-estate parcel under valuation — the subject of the fusion pipeline. Each parcel aggregates observations from multiple disagreeing authorities.';
     displayName: 'Parcel';
     icon: {
       type: 'blueprint';
@@ -143,14 +162,13 @@ export interface Parcel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parcel: $ObjectMetadata.Link<Observation, true>;
-      parcels: $ObjectMetadata.Link<RegionReport, false>;
       parcelViaParcelValuations: $ObjectMetadata.Link<ValuationResult, true>;
     };
     pluralDisplayName: '';
@@ -160,9 +178,15 @@ export interface Parcel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BuildingAreaSquareMeters'
+       *   display name: 'BuildingAreaM2'
        */
-      buildingAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      buildingAreaM2: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +220,33 @@ export interface Parcel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LandAreaSquareMeters'
+       *   display name: 'LandAreaTsubo'
        */
-      landAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      landAreaTsubo: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSurveyTimestamp'
+       *   display name: 'LastUpdated'
        */
-      lastSurveyTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

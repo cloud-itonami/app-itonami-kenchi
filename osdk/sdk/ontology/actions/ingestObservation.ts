@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    confidenceScore: {
-      displayName: 'ConfidenceScore';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    confidenceBand: {
+      displayName: 'ConfidenceBand';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,20 +53,38 @@ export namespace ingestObservation {
       nullable: false;
       type: 'string';
     };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     observedAt: {
       displayName: 'ObservedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    reportedValue: {
-      displayName: 'ReportedValue';
+    observedValue: {
+      displayName: 'ObservedValue';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    sourceAuthority: {
-      displayName: 'SourceAuthority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceUri: {
+      displayName: 'SourceUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +104,12 @@ export namespace ingestObservation {
   };
 
   /**
-   * Record a new observation from a registered source authority against a parcel.
+   * Registers a new observation from an independent authority, validating source URI and confidence band before admission.
    */
   export interface Params {
-    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceBand?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +121,17 @@ export namespace ingestObservation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly reportedValue: ActionParam.PrimitiveType<'double'>;
+    readonly observedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sourceAuthority: ActionParam.PrimitiveType<'string'>;
+    readonly observedValue: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceUri: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace ingestObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new observation from a registered source authority against a parcel.
+     * Registers a new observation from an independent authority, validating source URI and confidence band before admission.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestObservation.Params,
@@ -124,28 +156,32 @@ export namespace ingestObservation {
 }
 
 /**
- * Record a new observation from a registered source authority against a parcel.
+ * Registers a new observation from an independent authority, validating source URI and confidence band before admission.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} confidenceScore
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [confidenceBand]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
- * @param {ActionParam.PrimitiveType<"double">} reportedValue
- * @param {ActionParam.PrimitiveType<"string">} sourceAuthority
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"timestamp">} observedAt
+ * @param {ActionParam.PrimitiveType<"double">} observedValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceUri
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestObservation extends ActionDefinition<ingestObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestObservation';
-    description: 'Record a new observation from a registered source authority against a parcel.';
+    description: 'Registers a new observation from an independent authority, validating source URI and confidence band before admission.';
     displayName: 'Ingest Observation';
     modifiedEntities: {
       Observation: {

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishRegionReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,17 @@ export namespace publishRegionReport {
       nullable: false;
       type: 'string';
     };
-    medianValue: {
-      displayName: 'MedianValue';
+    medianValuePerTsubo: {
+      displayName: 'MedianValuePerTsubo';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     parcelCount: {
       displayName: 'ParcelCount';
@@ -65,6 +77,12 @@ export namespace publishRegionReport {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -80,9 +98,11 @@ export namespace publishRegionReport {
   };
 
   /**
-   * Aggregate and publish a valuation report for a geographic region.
+   * Compiles and publishes an aggregated regional valuation report from eligible parcel-level results.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace publishRegionReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly medianValue: ActionParam.PrimitiveType<'double'>;
+    readonly medianValuePerTsubo: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly parcelCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace publishRegionReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregate and publish a valuation report for a geographic region.
+     * Compiles and publishes an aggregated regional valuation report from eligible parcel-level results.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishRegionReport.Params,
@@ -124,28 +148,31 @@ export namespace publishRegionReport {
 }
 
 /**
- * Aggregate and publish a valuation report for a geographic region.
+ * Compiles and publishes an aggregated regional valuation report from eligible parcel-level results.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} medianValue
+ * @param {ActionParam.PrimitiveType<"double">} medianValuePerTsubo
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"integer">} parcelCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
  * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishRegionReport extends ActionDefinition<publishRegionReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishRegionReport';
-    description: 'Aggregate and publish a valuation report for a geographic region.';
+    description: 'Compiles and publishes an aggregated regional valuation report from eligible parcel-level results.';
     displayName: 'Publish Region Report';
     modifiedEntities: {
       RegionReport: {

@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Parcel } from './Parcel.js';
 import type { SourceRegistry } from './SourceRegistry.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +20,42 @@ import type {
 
 export namespace Observation {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'confidenceBand'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isVerified'
     | 'observedAt'
-    | 'reportedValue'
-    | 'sourceAuthority'
+    | 'observedValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceUri'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly observations: $SingleLinkAccessor<Parcel>;
-    readonly observationsRef4: $SingleLinkAccessor<SourceRegistry>;
+    readonly observationsRef2: $SingleLinkAccessor<SourceRegistry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceBand'
+     */
+    readonly confidenceBand: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +89,39 @@ export namespace Observation {
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ObservedAt'
      */
     readonly observedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedValue'
+     *   display name: 'ObservedValue'
      */
-    readonly reportedValue: $PropType['double'] | undefined;
+    readonly observedValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUri'
+     */
+    readonly sourceUri: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +164,7 @@ export interface Observation extends $ObjectTypeDefinition {
     strictProps: Observation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Observation';
-    description: 'A single valuation data point from an independent authority source.';
+    description: 'A single data point gathered from an independent authority (e.g., a land registry, OECD HPI, or commercial broker feed). Observations are never trusted in isolation.';
     displayName: 'Observation';
     icon: {
       type: 'blueprint';
@@ -141,14 +173,16 @@ export interface Observation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       observations: $ObjectMetadata.Link<Parcel, false>;
-      observationsRef4: $ObjectMetadata.Link<SourceRegistry, false>;
+      observationsRef2: $ObjectMetadata.Link<SourceRegistry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +191,15 @@ export interface Observation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceBand'
+       */
+      confidenceBand: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +233,39 @@ export interface Observation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ObservedAt'
        */
       observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedValue'
+       *   display name: 'ObservedValue'
        */
-      reportedValue: $PropertyDef<'double', 'nullable', 'single'>;
+      observedValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUri'
+       */
+      sourceUri: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
