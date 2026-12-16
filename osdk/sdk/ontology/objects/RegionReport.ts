@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Parcel } from './Parcel.js';
+import type { ValuationResult } from './ValuationResult.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace RegionReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'medianValue'
+    | 'medianValuePerTsubo'
+    | 'ontologyVerificationState'
     | 'parcelCount'
     | 'publishedAt'
     | 'regionCode'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly regionReport: Parcel.ObjectSet;
+    readonly regionReport: ValuationResult.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +76,15 @@ export namespace RegionReport {
     /**
      *   property status: active
      *
-     *   display name: 'MedianValue'
+     *   display name: 'MedianValuePerTsubo'
      */
-    readonly medianValue: $PropType['double'] | undefined;
+    readonly medianValuePerTsubo: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,6 +103,12 @@ export namespace RegionReport {
      *   display name: 'RegionCode'
      */
     readonly regionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface RegionReport extends $ObjectTypeDefinition {
     strictProps: RegionReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegionReport';
-    description: 'An aggregated valuation report for a geographic region.';
-    displayName: 'Region Report';
+    description: 'An aggregated valuation summary for a geographic region, compiled from multiple parcel-level results under governor oversight.';
+    displayName: 'RegionReport';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface RegionReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      regionReport: $ObjectMetadata.Link<Parcel, true>;
+      regionReport: $ObjectMetadata.Link<ValuationResult, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +211,15 @@ export interface RegionReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MedianValue'
+       *   display name: 'MedianValuePerTsubo'
        */
-      medianValue: $PropertyDef<'double', 'nullable', 'single'>;
+      medianValuePerTsubo: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +238,12 @@ export interface RegionReport extends $ObjectTypeDefinition {
        *   display name: 'RegionCode'
        */
       regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

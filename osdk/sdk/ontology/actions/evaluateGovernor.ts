@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateGovernor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activatedAt: {
+      displayName: 'ActivatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,18 +53,6 @@ export namespace evaluateGovernor {
       nullable: false;
       type: 'string';
     };
-    governorActive: {
-      displayName: 'GovernorActive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     maxDisagreementRatio: {
       displayName: 'MaxDisagreementRatio';
       multiplicity: false;
@@ -64,6 +64,18 @@ export namespace evaluateGovernor {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,13 @@ export namespace evaluateGovernor {
   };
 
   /**
-   * Re-evaluate a governor rule against current evidence to check sufficiency.
+   * Re-evaluates a governor's evidence sufficiency and disagreement thresholds against current observation data.
    */
   export interface Params {
+    readonly activatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +109,13 @@ export namespace evaluateGovernor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorActive: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly maxDisagreementRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly minSourceCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace evaluateGovernor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-evaluate a governor rule against current evidence to check sufficiency.
+     * Re-evaluates a governor's evidence sufficiency and disagreement thresholds against current observation data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateGovernor.Params,
@@ -124,28 +140,30 @@ export namespace evaluateGovernor {
 }
 
 /**
- * Re-evaluate a governor rule against current evidence to check sufficiency.
+ * Re-evaluates a governor's evidence sufficiency and disagreement thresholds against current observation data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} activatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} governorActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
  * @param {ActionParam.PrimitiveType<"double">} maxDisagreementRatio
  * @param {ActionParam.PrimitiveType<"integer">} minSourceCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface evaluateGovernor extends ActionDefinition<evaluateGovernor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateGovernor';
-    description: 'Re-evaluate a governor rule against current evidence to check sufficiency.';
+    description: "Re-evaluates a governor's evidence sufficiency and disagreement thresholds against current observation data.";
     displayName: 'Evaluate Governor';
     modifiedEntities: {
       ProvenanceGovernor: {

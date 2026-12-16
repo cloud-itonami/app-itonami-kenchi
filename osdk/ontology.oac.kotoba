@@ -6,60 +6,73 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kenchi")
   (:iri-base "https://itonami.cloud/ns/kenchi-valuation#")
-
-  (class :kenchi-valuation/Parcel
-    (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
-    (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/regionCode :kenchi-valuation/landAreaSquareMeters :kenchi-valuation/buildingAreaSquareMeters :kenchi-valuation/lastSurveyTimestamp])
-    (:invariant "A valuation is only accepted when at least minSourceCount independent observations exist and the disagreement ratio does not exceed maxDisag")
-    (:meaning "governance"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kenchi-valuation/Observation
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/sourceAuthority :kenchi-valuation/reportedValue :kenchi-valuation/confidenceScore :kenchi-valuation/observedAt])
-    (:invariant "A FusedValuation must either carry a pointEstimate with a bounded band, or carry a refusalReason — never both simultaneously.")
-    (:meaning "output"))
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/sourceUri :kenchi-valuation/observedValue :kenchi-valuation/observedAt :kenchi-valuation/confidenceBand :kenchi-valuation/isVerified])
+    (:invariant "A valuation may only be emitted when minSourceCount independent sources agree within maxDisagreementRatio; otherwise the governor must refus")
+    (:meaning "governor"))
 
-  (class :kenchi-valuation/ValuationResult
+  (class :kenchi-valuation/Parcel
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/pointEstimate :kenchi-valuation/bandLower :kenchi-valuation/bandUpper :kenchi-valuation/refusalReason :kenchi-valuation/computedAt])
-    (:invariant "Each SourceRegistry entry must have a valid provenanceContract and a trustLevel within the range [0, 5].")
-    (:meaning "governance"))
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/regionCode :kenchi-valuation/landAreaTsubo :kenchi-valuation/buildingAreaM2 :kenchi-valuation/lastUpdated])
+    (:invariant "An observation is admitted only when its source is active in SourceRegistry and its confidenceBand is not 'low' unless explicitly overridden")
+    (:meaning "validator"))
 
   (class :kenchi-valuation/ProvenanceGovernor
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/minSourceCount :kenchi-valuation/maxDisagreementRatio :kenchi-valuation/governorActive :kenchi-valuation/lastEvaluatedAt])
-    (:invariant "Every Observation must be linked to exactly one SourceRegistry and carry a non-null observedAt timestamp.")
-    (:meaning "ingestion"))
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/minSourceCount :kenchi-valuation/maxDisagreementRatio :kenchi-valuation/activatedAt])
+    (:invariant "The valuation band [lowerBound, upperBound] must satisfy upperBound > lowerBound and the band width must not exceed 3x the point estimate wh")
+    (:meaning "quantifier"))
 
   (class :kenchi-valuation/SourceRegistry
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/sourceName :kenchi-valuation/provenanceContract :kenchi-valuation/ingestFrequency :kenchi-valuation/trustLevel])
-    (:invariant "A RegionReport's parcelCount must equal the count of linked Parcels, and medianValue must be non-null when parcelCount > 0.")
-    (:meaning "reporting"))
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/sourceName :kenchi-valuation/sourceType :kenchi-valuation/lastSyncedAt :kenchi-valuation/isActive])
+    (:invariant "No ValuationResult may be marked isPublished=true unless the governing ProvenanceGovernor has egressPermitted=true per ADR-2608130100.")
+    (:meaning "governor"))
+
+  (class :kenchi-valuation/ValuationResult
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kenchi-valuation/entityId)
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/pointEstimate :kenchi-valuation/lowerBound :kenchi-valuation/upperBound :kenchi-valuation/refusalReason :kenchi-valuation/fusedAt :kenchi-valuation/isPublished])
+    (:invariant "A source is considered stale if lastSyncedAt is older than 90 days; stale sources are excluded from fusion unless explicitly whitelisted.")
+    (:meaning "validator"))
 
   (class :kenchi-valuation/RegionReport
     (:extends [:kotoba/Resource])
-    (:implements [:kenchi-valuation/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kenchi-valuation/entityId)
-    (:required [:kenchi-valuation/entityId :kenchi-valuation/regionCode :kenchi-valuation/medianValue :kenchi-valuation/parcelCount :kenchi-valuation/publishedAt])
+    (:required [:kenchi-valuation/entityId :kenchi-valuation/regionCode :kenchi-valuation/medianValuePerTsubo :kenchi-valuation/parcelCount :kenchi-valuation/publishedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An aggregated valuation report for a geographic region."))
+    (:meaning "An aggregated valuation summary for a geographic region, compiled from multiple parcel-level results under governor oversight."))
 
   (relation :kenchi-valuation/parcelObservations
     (:from :kenchi-valuation/Parcel)
+    (:to :kenchi-valuation/Observation)
+    (:foreign-key :kenchi-valuation/entityId))
+
+  (relation :kenchi-valuation/sourceObservations
+    (:from :kenchi-valuation/SourceRegistry)
     (:to :kenchi-valuation/Observation)
     (:foreign-key :kenchi-valuation/entityId))
 
@@ -68,49 +81,56 @@
     (:to :kenchi-valuation/ValuationResult)
     (:foreign-key :kenchi-valuation/entityId))
 
-  (relation :kenchi-valuation/governorEvaluates
+  (relation :kenchi-valuation/governorValuations
     (:from :kenchi-valuation/ProvenanceGovernor)
     (:to :kenchi-valuation/ValuationResult)
     (:foreign-key :kenchi-valuation/entityId))
 
-  (relation :kenchi-valuation/sourceProvides
-    (:from :kenchi-valuation/SourceRegistry)
-    (:to :kenchi-valuation/Observation)
+  (relation :kenchi-valuation/regionValuations
+    (:from :kenchi-valuation/RegionReport)
+    (:to :kenchi-valuation/ValuationResult)
     (:foreign-key :kenchi-valuation/entityId))
 
-  (relation :kenchi-valuation/regionContains
-    (:from :kenchi-valuation/RegionReport)
-    (:to :kenchi-valuation/Parcel)
-    (:foreign-key :kenchi-valuation/entityId))
+  (cross-relation :kenchi-valuation/kenchiValuationToRepositoryAnchor
+    (:from :kenchi-valuation/Observation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kenchi-valuation/repositoryAnchorId))
+
+  (cross-relation :kenchi-valuation/kenchiValuationToCanonicalParent
+    (:from :kenchi-valuation/Observation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kenchi-valuation/canonicalTargetId))
 
   (action :kenchi-valuation/ingest-observation
     (:target :kenchi-valuation/Observation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a new observation from a registered source authority against a parcel."))
-
-  (action :kenchi-valuation/run-fusion
-    (:target :kenchi-valuation/ValuationResult)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Trigger the multi-source fusion pipeline to produce a valuation for a parcel."))
-
-  (action :kenchi-valuation/evaluate-governor
-    (:target :kenchi-valuation/ProvenanceGovernor)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Re-evaluate a governor rule against current evidence to check sufficiency."))
+    (:meaning "Registers a new observation from an independent authority, validating source URI and confidence band before admission."))
 
   (action :kenchi-valuation/register-source
     (:target :kenchi-valuation/SourceRegistry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Add a new data source to the registry with its provenance contract."))
+    (:meaning "Adds a new data authority to the source registry, establishing its trust posture and sync schedule."))
+
+  (action :kenchi-valuation/run-fusion
+    (:target :kenchi-valuation/ValuationResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the multi-source fusion pipeline for a parcel, producing an uncertainty-quantified valuation or a refusal."))
+
+  (action :kenchi-valuation/evaluate-governor
+    (:target :kenchi-valuation/ProvenanceGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-evaluates a governor's evidence sufficiency and disagreement thresholds against current observation data."))
 
   (action :kenchi-valuation/publish-region-report
     (:target :kenchi-valuation/RegionReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregate and publish a valuation report for a geographic region."))
+    (:meaning "Compiles and publishes an aggregated regional valuation report from eligible parcel-level results."))
 
 )

@@ -1,3 +1,5 @@
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
 export { Observation } from './objects/Observation.js';
 export { Parcel } from './objects/Parcel.js';
 export { ProvenanceGovernor } from './objects/ProvenanceGovernor.js';

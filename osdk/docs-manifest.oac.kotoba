@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kenchi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kenchivaluation.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kenchi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9203)
+    (:md/sha256 "66222b23e3c2679ee3ae5332617ee572c136cca1ab1b0708d11dd61c034376ab"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/DESIGN.md")
+    (:md/role :doc)
+    (:md/bytes 8938)
+    (:md/sha256 "a00ca7ad33c0a8b6d99cbd862f4a761b3b61072f8b167e3264a62d3e1e606cd3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 7838)
+    (:md/sha256 "9dfad70c94e2e9dee2ef9c77a166b22e947640dca7e692dd17643c91399a09df"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 1208)
+    (:md/sha256 "d28b5500176ac6243774386b9201d2e32c56a466d5fcc5fb606b4794762c7b84"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/kenchi-obs-contrib/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4515)
+    (:md/sha256 "c41b6abfb333febfe0f2f2e74a06d060eb892545310d8075fe8f3b863ba2d740"))
+
+)

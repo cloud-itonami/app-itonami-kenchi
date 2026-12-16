@@ -17,23 +17,32 @@ import type {
 
 export namespace SourceRegistry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestFrequency'
-    | 'provenanceContract'
+    | 'isActive'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sourceName'
-    | 'trustLevel'
+    | 'sourceType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly source: Observation.ObjectSet;
+    readonly sourceRegistry: Observation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +76,27 @@ export namespace SourceRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'IngestFrequency'
+     *   display name: 'IsActive'
      */
-    readonly ingestFrequency: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceContract'
+     *   display name: 'LastSyncedAt'
      */
-    readonly provenanceContract: $PropType['string'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +106,9 @@ export namespace SourceRegistry {
     /**
      *   property status: active
      *
-     *   display name: 'TrustLevel'
+     *   display name: 'SourceType'
      */
-    readonly trustLevel: $PropType['integer'] | undefined;
+    readonly sourceType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface SourceRegistry extends $ObjectTypeDefinition {
     strictProps: SourceRegistry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceRegistry';
-    description: 'A registered data source with its provenance contract and trust profile.';
-    displayName: 'Source Registry';
+    description: 'A registry of independent data authorities contributing observations. Tracks source health, freshness, and trust posture.';
+    displayName: 'SourceRegistry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface SourceRegistry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      source: $ObjectMetadata.Link<Observation, true>;
+      sourceRegistry: $ObjectMetadata.Link<Observation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +211,27 @@ export interface SourceRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestFrequency'
+       *   display name: 'IsActive'
        */
-      ingestFrequency: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceContract'
+       *   display name: 'LastSyncedAt'
        */
-      provenanceContract: $PropertyDef<'string', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +241,9 @@ export interface SourceRegistry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TrustLevel'
+       *   display name: 'SourceType'
        */
-      trustLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      sourceType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

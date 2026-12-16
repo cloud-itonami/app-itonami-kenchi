@@ -17,15 +17,17 @@ import type {
 
 export namespace ProvenanceGovernor {
   export type PropertyKeys =
+    | 'activatedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorActive'
-    | 'lastEvaluatedAt'
     | 'maxDisagreementRatio'
     | 'minSourceCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +36,18 @@ export namespace ProvenanceGovernor {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivatedAt'
+     */
+    readonly activatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,18 +81,6 @@ export namespace ProvenanceGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorActive'
-     */
-    readonly governorActive: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastEvaluatedAt'
-     */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MaxDisagreementRatio'
      */
     readonly maxDisagreementRatio: $PropType['double'] | undefined;
@@ -88,6 +90,18 @@ export namespace ProvenanceGovernor {
      *   display name: 'MinSourceCount'
      */
     readonly minSourceCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +144,8 @@ export interface ProvenanceGovernor extends $ObjectTypeDefinition {
     strictProps: ProvenanceGovernor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProvenanceGovernor';
-    description: 'The governance layer that gates valuation outputs based on evidence sufficiency.';
-    displayName: 'Provenance Governor';
+    description: 'The governance authority that gates valuation outputs. It enforces evidence sufficiency, disagreement tolerance, and egress policy before any result is published.';
+    displayName: 'ProvenanceGovernor';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +153,10 @@ export interface ProvenanceGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governor: $ObjectMetadata.Link<ValuationResult, true>;
@@ -151,6 +165,18 @@ export interface ProvenanceGovernor extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivatedAt'
+       */
+      activatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,18 +210,6 @@ export interface ProvenanceGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorActive'
-       */
-      governorActive: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastEvaluatedAt'
-       */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MaxDisagreementRatio'
        */
       maxDisagreementRatio: $PropertyDef<'double', 'nullable', 'single'>;
@@ -205,6 +219,18 @@ export interface ProvenanceGovernor extends $ObjectTypeDefinition {
        *   display name: 'MinSourceCount'
        */
       minSourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
